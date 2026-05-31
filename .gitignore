@@ -1,0 +1,10 @@
+# Terraform
+.terraform/
+*.tfplan
+*.tfstate
+*.tfstate.backup
+.terraform.lock.hcl
+
+# Docker
+
+*.DS_Store

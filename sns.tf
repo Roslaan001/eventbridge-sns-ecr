@@ -50,5 +50,5 @@ resource "aws_sns_topic_subscription" "email_sub" {
 resource "aws_sns_topic_subscription" "slack_sub" {
   topic_arn = aws_sns_topic.ecr_scan_notifications.arn
   protocol  = "https"
-  endpoint  = "https://slack.com" # Change to your webhook
+  endpoint  = "https://slack.com" # Change to your slack webhook
 }

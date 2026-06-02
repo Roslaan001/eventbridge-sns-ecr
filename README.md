@@ -51,23 +51,23 @@ To test the notification system, we'll build and push Docker images.
 ### Steps:
 
 1.  **Authenticate Docker to ECR:**
-    Replace `749929394992` with your AWS Account ID and `eu-west-2` with your AWS Region.
+    Replace `123456789012` with your AWS Account ID and `eu-west-2` with your AWS Region.
     ```bash
-    aws ecr get-login-password --region eu-west-2 | docker login --username AWS --password-stdin 749929394992.dkr.ecr.eu-west-2.amazonaws.com
+    aws ecr get-login-password --region eu-west-2 | docker login --username AWS --password-stdin 123456789012.dkr.ecr.eu-west-2.amazonaws.com
     ```
 
 2.  **Build and Push the Simple Image:**
     ```bash
     docker build -t image-test -f test-image/Dockerfile .
-    docker tag image-test:latest 749929394992.dkr.ecr.eu-west-2.amazonaws.com/image-test:latest
-    docker push 749929394992.dkr.ecr.eu-west-2.amazonaws.com/image-test:latest
+    docker tag image-test:latest 123456789012.dkr.ecr.eu-west-2.amazonaws.com/image-test:latest
+    docker push 123456789012.dkr.ecr.eu-west-2.amazonaws.com/image-test:latest
     ```
 
 3.  **Build and Push the Vulnerable Image:**
     ```bash
     docker build -t vulnerable-image -f vulnerable-image/Dockerfile .
-    docker tag vulnerable-image:latest 749929394992.dkr.ecr.eu-west-2.amazonaws.com/image-test:vulnerable
-    docker push 749929394992.dkr.ecr.eu-west-2.amazonaws.com/image-test:vulnerable
+    docker tag vulnerable-image:latest 123456789012.dkr.ecr.eu-west-2.amazonaws.com/image-test:vulnerable
+    docker push 123456789012.dkr.ecr.eu-west-2.amazonaws.com/image-test:vulnerable
     ```
 
 ## Verification
